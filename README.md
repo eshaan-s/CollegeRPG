@@ -1,20 +1,38 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# CollegeRPG
 
-# Run and deploy your AI Studio app
+A gamified college portal built with React and TypeScript that transforms
+academic life into an RPG experience.
 
-This contains everything you need to run your app locally.
+## What is this?
 
-View your app in AI Studio: https://ai.studio/apps/drive/1gJE2qIkRlPtGaCREUIrnA6k7NcQ-sC2a
+CollegeRPG reimagines the college experience as a role-playing game.
+Students earn XP and level up by completing assignments, attending classes,
+joining clubs, and participating in college activities. Compete with friends
+on the leaderboard and track your academic journey like never before.
 
-## Run Locally
+## Features
 
-**Prerequisites:**  Node.js
+- XP-based progression system — earn points through academic and
+  non-academic activities
+- Live leaderboard and ranking system
+- Separate Student and Teacher dashboards
+- Class and assignment management
+- Clubs and activities tracking
+- Calendar widget
+- Friends and social system
+- Login and profile management
 
+## Tech Stack
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+- React
+- TypeScript
+- Gemini API (Google AI Studio)
+
+## How to Run
+
+1. Clone the repository
+2. Run `npm install`
+3. Get a free Gemini API key from aistudio.google.com
+4. Add it to `.env.local` as `GEMINI_API_KEY=your_key_here`
+5. Run `npm run dev`
+6. Open `http://localhost:3000` in your browser
