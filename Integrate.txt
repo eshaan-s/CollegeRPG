@@ -1,0 +1,124 @@
+# CollegeRPG: Full-Stack Integration Guide (PostgreSQL Edition)
+
+This guide provides a step-by-step process for connecting the CollegeRPG frontend to the provided Node.js/Express backend and a PostgreSQL database.
+
+---
+
+### **Prerequisites**
+
+Before you begin, ensure you have the following installed and set up:
+1.  **Node.js and npm:** For running the backend server.
+2.  **PostgreSQL:** An installed and running PostgreSQL server.
+3.  **A PostgreSQL Client:** A tool like `psql` (command-line) or a GUI tool like Postico or DBeaver.
+4.  **Cloudinary Account:** For handling file uploads. The free tier is sufficient.
+5.  **Code Editor:** Such as VS Code.
+
+---
+
+### **Step 1: Backend Project Setup**
+
+The backend has been rewritten for PostgreSQL. First, install its new dependencies.
+
+1.  **Navigate to the Server Directory:**
+    Open your terminal and change into the `server` directory.
+    ```bash
+    cd server
+    ```
+
+2.  **Install Dependencies:**
+    Run the following command to install all the packages listed in `server/package.json`.
+    ```bash
+    npm install
+    ```
+
+---
+
+### **Step 2: Database Setup**
+
+You need to create a database and the necessary tables for the application.
+
+1.  **Create a Database:**
+    Using your PostgreSQL client, create a new database. The default name expected by the server is `collegerpg`.
+    ```sql
+    CREATE DATABASE collegerpg;
+    ```
+    Also, ensure you have a user/role with privileges to access this database.
+
+2.  **Create Tables:**
+    The schema is defined in `server/db/init.sql`. You need to execute this file against your new database. Using the `psql` command-line tool, you can do this:
+    ```bash
+    psql -U your_postgres_user -d collegerpg -f db/init.sql
+    ```
+    This will create all the required tables (`users`, `courses`, `assignments`, etc.) and their relationships.
+
+---
+
+### **Step 3: Environment Configuration**
+
+The backend needs credentials to connect to your PostgreSQL database and Cloudinary.
+
+1.  **Create `.env` file:**
+    Inside the `server/` directory, create a new file named `.env`.
+
+2.  **Add Your Credentials:**
+    Copy the following template into your new `server/.env` file and replace the placeholder values with your actual credentials.
+
+    ```
+    # --- PostgreSQL Database ---
+    PG_HOST=localhost
+    PG_PORT=5432
+    PG_USER=<your_postgres_user>
+    PG_PASSWORD=<your_postgres_password>
+    PG_DATABASE=collegerpg
+
+    # --- Authentication ---
+    JWT_SECRET=your_super_secret_jwt_string_here
+
+    # --- File Storage ---
+    CLOUDINARY_CLOUD_NAME=<your_cloud_name>
+    CLOUDINARY_API_KEY=<your_api_key>
+    CLOUDINARY_API_SECRET=<your_api_secret>
+    ```
+
+---
+
+### **Step 4: Seeding the Database**
+
+To populate your new database with the initial mock data, run the seeder script.
+
+1.  **Run the Seeder Script:**
+    While in the `server/` directory, run the following command:
+    ```bash
+    npm run seed
+    ```
+    You should see "Database seeding complete!". This means all the mock data has been added to your PostgreSQL database.
+
+    *Tip: To reset the database, you can run `npm run seed:destroy` which will drop all tables before re-seeding.*
+
+---
+
+### **Step 5: Running the Backend Server**
+
+With the setup complete, you can now start your backend API server.
+
+1.  **Start the Server:**
+    In the `server/` directory, run:
+    ```bash
+    npm run server
+    ```
+    This command uses `nodemon` to start your server. On success, you will see:
+    ```
+    PostgreSQL Connected
+    Server running on port 5000
+    ```
+    **Leave this terminal window running.** Your backend is now live at `http://localhost:5000`.
+
+---
+
+### **Step 6: Run the Frontend**
+
+**No frontend changes are needed!** The API endpoints and data structures remain the same.
+
+1.  Make sure your backend server is still running.
+2.  In a **new terminal window**, start your frontend development server as you did before.
+3.  Open the application in your browser. The login page will now authenticate against your PostgreSQL database, and all data will be coming from your new live API.

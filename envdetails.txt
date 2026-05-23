@@ -1,0 +1,20 @@
+# CollegeRPG Server Environment Variables for PostgreSQL
+# Fill in the values below and save this file as .env in the /server directory
+
+# --- PostgreSQL Database Connection ---
+# Use 'localhost' if running PostgreSQL locally
+PG_HOST=your_postgres_host
+PG_PORT=5432
+PG_USER=your_postgres_user
+PG_PASSWORD=your_postgres_password
+PG_DATABASE=collegerpg
+
+# --- JSON Web Token (JWT) Authentication ---
+# Create a long, random, and secret string for signing authentication tokens
+JWT_SECRET=your_super_secret_and_long_jwt_string_here
+
+# --- Cloudinary File Storage ---
+# These remain the same
+CLOUDINARY_CLOUD_NAME=<your_cloudinary_cloud_name>
+CLOUDINARY_API_KEY=<your_cloudinary_api_key>
+CLOUDINARY_API_SECRET=<your_cloudinary_api_secret>
